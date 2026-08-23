@@ -50,7 +50,7 @@ Please read [SECURITY.md](SECURITY.md) before reporting a vulnerability. Do not 
 
 ## License
 
-The source code in this repository is released under the [Apache License 2.0](LICENSE). Conference documents, photographs, logos, and third-party materials may have separate rights and are not automatically covered by the source-code license.
+The original website source code in this repository is released under the [MIT License](LICENSE). Conference documents, photographs, logos, names, institutional marks, and third-party materials may have separate rights and are not automatically covered by the source-code license. See [CONTENT-NOTICE.md](CONTENT-NOTICE.md) for the scope distinction.
 
 ## Acknowledgements
 
