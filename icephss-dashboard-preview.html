@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Author Dashboard — ICEPHSS'25</title>
+<meta name="description" content="ICEPHSS'25 author dashboard: submit papers, track review, acceptance, registration and presentation status.">
+<meta name="theme-color" content="#0A0A0A"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-size='38' font-weight='900' fill='%23FF4D00' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F2ED;--ink:#0A0A0A;--blue:#1B2CC1;--verm:#FF4D00;--green:#0E7A3E;--ease:cubic-bezier(.22,1,.36,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--ink) var(--paper)}
+::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}::-webkit-scrollbar-thumb{background:var(--ink)}::-webkit-scrollbar-thumb:hover{background:var(--verm)}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--verm);color:#fff}:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.skip{position:fixed;left:12px;top:-80px;z-index:200;background:var(--verm);color:#fff;font-weight:900;text-transform:uppercase;padding:12px 18px;border:2px solid var(--ink);transition:top .2s}.skip:focus{top:12px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;background:rgba(242,242,237,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--verm)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}.topnav a{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.06em}.topnav a:hover{background:var(--ink);color:#fff}
+.who{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.demo-badge{background:var(--verm);color:#fff;font-weight:900;padding:4px 10px;transform:rotate(-2deg);display:inline-block;border:2px solid var(--ink)}
+.wrap{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 66px)}
+aside{border-right:2px solid var(--ink);padding:26px 22px;background:#fff}
+.profile{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px;background:var(--paper)}
+.profile .avatar{width:64px;height:64px;font-size:26px;margin-bottom:12px}
+.profile h2{font-size:24px;font-weight:900;line-height:1.05;text-transform:uppercase}.profile p{margin-top:6px;font-size:14px;line-height:1.45}
+.chip{display:inline-block;border:2px solid var(--ink);padding:3px 9px;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:8px 6px 0 0}
+.chip.blue{background:var(--blue);color:#fff}.chip.verm{background:var(--verm);color:#fff}
+.side-h{margin:26px 0 10px;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.08em}
+.deadline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--ink);font-size:14px}
+.deadline b{white-space:nowrap}.deadline .done{color:var(--green);font-weight:900}.deadline .next{color:var(--verm);font-weight:900}
+main{padding:30px clamp(18px,4vw,48px) 70px;min-width:0}
+.kicker{color:var(--blue);font-weight:700}
+h1{font-size:clamp(42px,7vw,92px);font-weight:900;line-height:.92;text-transform:uppercase;letter-spacing:-.02em;margin:8px 0 10px}
+h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}h1 .verm{color:var(--verm)}
+.lede{max-width:720px;font-size:17px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.stat{border:2px solid var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);background:#fff}
+.stat:nth-child(2){background:var(--blue);color:#fff}.stat:nth-child(3){background:var(--verm);color:#fff}.stat:nth-child(4){background:var(--ink);color:#fff}
+.stat b{font-size:44px;font-weight:900;line-height:1;display:block}.stat span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.tabs{display:flex;border:2px solid var(--ink);width:max-content;max-width:100%;flex-wrap:wrap;background:#fff;box-shadow:5px 5px 0 var(--ink);margin:8px 0 24px}
+.tabs button{background:#fff;border:none;border-right:2px solid var(--ink);padding:14px 20px;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.05em;min-height:48px}
+.tabs button:last-child{border-right:none}.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tabs button:hover:not([aria-selected="true"]){background:var(--paper);text-decoration:underline;text-underline-offset:4px}
+.panel{display:none}.panel.on{display:block;animation:rise .45s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.paper{border:2px solid var(--ink);background:#fff;box-shadow:7px 7px 0 var(--ink);padding:22px;margin-bottom:22px}
+.paper-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.paper h3{font-size:clamp(20px,2.6vw,30px);font-weight:900;line-height:1.12;max-width:760px}
+.paper .meta{margin-top:8px;font-size:14px;line-height:1.5;color:#333}
+.status{font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.06em;padding:7px 12px;border:2px solid var(--ink);white-space:nowrap}
+.st-review{background:#FDE68A}.st-accepted{background:#A7F3C9}.st-draft{background:var(--paper)}
+.progress-row{display:flex;align-items:center;gap:14px;margin:18px 0 6px}
+.bar{flex:1;height:16px;border:2px solid var(--ink);background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--blue) 0 12px,#14239c 12px 24px);transition:width 1s var(--ease)}
+.pct{font-weight:900;font-size:22px;min-width:64px;text-align:right}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px;list-style:none}
+.step{position:relative;padding:26px 8px 0;text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#777}
+.step::before{content:"";position:absolute;top:9px;left:0;right:0;height:3px;background:#ccc}
+.step:first-child::before{left:50%}.step:last-child::before{right:50%}
+.step i{position:absolute;top:0;left:50%;transform:translateX(-50%);width:21px;height:21px;border-radius:50%;border:3px solid var(--ink);background:#fff;z-index:1;font-style:normal;display:grid;place-items:center;font-size:11px}
+.step.done{color:var(--ink)}.step.done::before{background:var(--green)}.step.done i{background:var(--green);color:#fff}
+.step.now{color:var(--verm)}.step.now i{background:var(--verm);color:#fff;box-shadow:0 0 0 5px rgba(255,77,0,.25)}
+.step small{display:block;margin-top:4px;font-weight:600;text-transform:none;letter-spacing:0;color:#666}
+.next-action{margin-top:18px;border:2px dashed var(--ink);padding:14px 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;background:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:2px solid var(--ink);padding:13px 20px;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.05em;box-shadow:4px 4px 0 var(--verm);transition:transform .15s,box-shadow .15s;min-height:48px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--verm)}
+.btn.blue{background:var(--blue);box-shadow:4px 4px 0 var(--ink)}.btn.ghost{background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+form.submit{border:2px solid var(--ink);background:#fff;box-shadow:7px 7px 0 var(--blue);padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:16px}.field.full{grid-column:1/-1}
+label{display:block;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.06em;margin-bottom:7px}
+input,select,textarea{width:100%;border:2px solid var(--ink);background:var(--paper);padding:13px 14px;font:inherit;font-size:15px;border-radius:0;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--verm);outline-offset:2px;background:#fff}
+.hint{font-size:13px;color:#555;margin-top:5px}
+.drop{border:3px dashed var(--ink);padding:26px;text-align:center;background:var(--paper);font-weight:800}.drop:hover{background:#fff}.drop input{border:none;background:none;padding:8px}
+.error{display:none;background:var(--verm);color:#fff;font-weight:800;padding:13px 16px;margin-bottom:16px;border:2px solid var(--ink)}
+.success{display:none;background:var(--green);color:#fff;font-weight:800;padding:16px;margin-bottom:16px;border:2px solid var(--ink)}
+.note{display:flex;gap:16px;border:2px solid var(--ink);background:#fff;padding:18px;margin-bottom:14px;box-shadow:5px 5px 0 var(--ink)}
+.note .dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);margin-top:5px}
+.note h3{font-size:18px;font-weight:900}.note p{margin-top:4px;line-height:1.5;font-size:15px}
+.invite{background:var(--blue);color:#fff;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--verm);padding:26px;margin-bottom:22px}
+.invite h3{font-size:clamp(26px,4vw,44px);font-weight:900;text-transform:uppercase;line-height:1}
+.invite p{margin:10px 0 18px;line-height:1.55;max-width:680px}
+footer{border-top:2px solid var(--ink);padding:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff}
+footer a{display:inline-flex;align-items:center;min-height:38px;font-weight:800}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}aside{border-right:none;border-bottom:2px solid var(--ink)}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.stepper{grid-template-columns:repeat(5,1fr);padding-bottom:8px}.step{font-size:9.5px;padding:26px 2px 0;letter-spacing:0;overflow-wrap:anywhere}.step small{font-size:9.5px}.topnav{display:none}.paper{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a><div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="logo" href="icephss-design-preview.html">ICEPHSS<span>'25</span></a>
+  <nav class="topnav" aria-label="Dashboard"><a href="icephss-design-preview.html">Home</a><a href="icephss-register-preview.html">Register</a><a href="icephss-email-invitation.html">Invitation</a></nav>
+  <div class="who"><span class="demo-badge mono">Demo login</span><div class="avatar" aria-hidden="true">AR</div></div>
+</header>
+<div class="wrap">
+<aside>
+  <section class="profile" aria-label="Profile">
+    <div class="avatar" aria-hidden="true">AR</div>
+    <p class="mono" style="color:var(--blue)">Author · DEMO sample data</p>
+    <h2>Dr. Ananya Rao</h2>
+    <p>Assistant Professor, English<br>Kalasalingam Academy of Research and Education (KARE)<br>ananya.rao@example.edu</p>
+    <span class="chip blue">Presenting author</span><span class="chip">ID ICE25-A104</span><span class="chip verm">2 papers</span>
+  </section>
+  <h3 class="side-h">Key deadlines</h3>
+  <div class="deadline"><span>Abstract submission</span><b class="done">10 Jan ✓</b></div>
+  <div class="deadline"><span>Acceptance notification</span><b class="done">22 Jan ✓</b></div>
+  <div class="deadline"><span>Registration closes</span><b class="next">25 Jan</b></div>
+  <div class="deadline"><span>Full paper submission</span><b>10 Feb</b></div>
+  <div class="deadline"><span>Conference days</span><b>20–22 Feb</b></div>
+  <h3 class="side-h">Need help?</h3>
+  <p style="line-height:1.55;font-size:14px">Write to <a href="mailto:info@icephss.com" style="font-weight:900;text-decoration:underline">info@icephss.com</a> with your paper ID.</p>
+</aside>
+<main id="main">
+  <p class="mono kicker">Logged in · Author dashboard · Sample data labelled DEMO</p>
+  <h1>Your papers,<br><span class="out">tracked</span> <span class="verm">live.</span></h1>
+  <p class="lede">Submit a paper, then watch it move: submission → review → acceptance → registration → presentation. Every status, every deadline, one page.</p>
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><b data-count="2">0</b><span>Papers submitted</span></div>
+    <div class="stat"><b data-count="1">0</b><span>Accepted</span></div>
+    <div class="stat"><b data-count="1">0</b><span>Action needed</span></div>
+    <div class="stat"><b data-count="80">0</b><span>% furthest progress</span></div>
+  </section>
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" aria-selected="true" data-tab="papers">My papers</button>
+    <button role="tab" aria-selected="false" data-tab="submit">Submit paper</button>
+    <button role="tab" aria-selected="false" data-tab="notes">Notifications (3)</button>
+  </div>
+  <section class="panel on" id="panel-papers" role="tabpanel">
+    <article class="paper">
+      <div class="paper-head"><div>
+        <p class="mono" style="color:var(--blue)">ICE25-P104 · Literature · DEMO</p>
+        <h3>Multilingual Classrooms, Monolingual Exams: Language Policy from Below</h3>
+        <p class="meta">Ananya Rao, K. Selvam · Abstract submitted 8 Jan 2025 · Oral presentation</p>
+      </div><span class="status st-accepted">Accepted ✓</span></div>
+      <div class="progress-row"><div class="bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Paper progress 80 percent"><i style="width:80%"></i></div><span class="pct">80%</span></div>
+      <ol class="stepper">
+        <li class="step done"><i>✓</i>Submitted<small>8 Jan</small></li>
+        <li class="step done"><i>✓</i>Under review<small>12–20 Jan</small></li>
+        <li class="step done"><i>✓</i>Acceptance<small>22 Jan</small></li>
+        <li class="step now"><i>4</i>Registration<small>by 25 Jan</small></li>
+        <li class="step"><i>5</i>Presentation<small>20–22 Feb</small></li>
+      </ol>
+      <div class="next-action"><p><b>Next:</b> complete registration to confirm your slot, then upload the full paper by 10 Feb.</p>
+      <a class="btn" href="icephss-register-preview.html?cat=academic">Register now ↗</a></div>
+    </article>
+    <article class="paper">
+      <div class="paper-head"><div>
+        <p class="mono" style="color:var(--blue)">ICE25-P219 · Digital Humanities · DEMO</p>
+        <h3>Reading the Feed: Digital Storytelling in First-Generation Classrooms</h3>
+        <p class="meta">Ananya Rao · Abstract submitted 10 Jan 2025 · Poster presentation</p>
+      </div><span class="status st-review">Under review</span></div>
+      <div class="progress-row"><div class="bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Paper progress 40 percent"><i style="width:40%"></i></div><span class="pct">40%</span></div>
+      <ol class="stepper">
+        <li class="step done"><i>✓</i>Submitted<small>10 Jan</small></li>
+        <li class="step now"><i>2</i>Under review<small>decision 22 Jan</small></li>
+        <li class="step"><i>3</i>Acceptance<small>—</small></li>
+        <li class="step"><i>4</i>Registration<small>by 25 Jan</small></li>
+        <li class="step"><i>5</i>Presentation<small>20–22 Feb</small></li>
+      </ol>
+      <div class="next-action"><p><b>Next:</b> nothing needed. We email you the moment reviewers decide.</p>
+      <button class="btn ghost" type="button" data-goto="notes">View notifications</button></div>
+    </article>
+    <article class="paper">
+      <div class="paper-head"><div>
+        <p class="mono" style="color:var(--blue)">Draft · Food Culture · DEMO</p>
+        <h3>Hostel Mess, Home Memory: Food and Belonging on Campus</h3>
+        <p class="meta">Not submitted yet · saved 9 Jan 2025</p>
+      </div><span class="status st-draft">Draft</span></div>
+      <div class="progress-row"><div class="bar" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" aria-label="Draft progress 10 percent"><i style="width:10%"></i></div><span class="pct">10%</span></div>
+      <div class="next-action"><p><b>Next:</b> finish the abstract and submit before the deadline.</p>
+      <button class="btn blue" type="button" data-goto="submit">Continue submission</button></div>
+    </article>
+  </section>
+  <section class="panel" id="panel-submit" role="tabpanel">
+    <div class="success" id="submitSuccess" role="status"></div>
+    <form class="submit" id="paperForm" novalidate>
+      <p class="mono" style="color:var(--verm)">New submission · DEMO — stores nothing in preview</p>
+      <h2 style="font-size:clamp(28px,4vw,44px);font-weight:900;text-transform:uppercase;margin:6px 0 20px">Submit your paper</h2>
+      <div class="error" id="submitError" role="alert"></div>
+      <div class="grid2">
+        <div class="field full"><label for="ptitle">Paper title *</label><input id="ptitle" required placeholder="e.g. Multilingual Classrooms, Monolingual Exams"></div>
+        <div class="field"><label for="ptrack">Track *</label>
+          <select id="ptrack" required><option value="">Choose a track…</option>
+          <option>Digital Humanities</option><option>Globalization</option><option>Education</option><option>Socioeconomic</option><option>Critical Theories</option><option>Literature</option><option>History</option><option>Film and Media</option><option>Food Culture</option></select></div>
+        <div class="field"><label for="pmode">Presentation mode</label>
+          <select id="pmode"><option>Oral presentation</option><option>Poster presentation</option><option>Panel / workshop</option><option>Online presentation</option></select></div>
+        <div class="field full"><label for="pauthors">Authors *</label><input id="pauthors" required placeholder="Full names, comma separated — presenting author first">
+          <p class="hint">Affiliations can be added after acceptance.</p></div>
+        <div class="field full"><label for="pabstract">Abstract * <span class="mono" id="wordCount">0 / 300 words</span></label>
+          <textarea id="pabstract" required placeholder="Question, method, argument, contribution — 250–300 words."></textarea></div>
+        <div class="field full"><label for="pfile">Abstract / paper file (PDF)</label>
+          <div class="drop">Drop PDF here or choose a file<input id="pfile" type="file" accept=".pdf"></div>
+          <p class="hint">Preview only: the file never leaves your browser here.</p></div>
+        <div class="field full"><label style="text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="poriginal" style="width:auto;min-height:24px;vertical-align:middle"> I confirm this is original work, not under review elsewhere. *</label></div>
+      </div>
+      <button class="btn" type="submit">Submit paper ↗</button>
+      <button class="btn ghost" type="button" id="saveDraft">Save draft</button>
+    </form>
+  </section>
+  <section class="panel" id="panel-notes" role="tabpanel">
+    <div class="invite">
+      <p class="mono">Invitation · Bring your people</p>
+      <h3>Argue it out, together.</h3>
+      <p>Know a scholar who belongs at ICEPHSS'25? Send them the invitation — 5 keynotes, 9 tracks, three days at KARE, 20–22 February 2025.</p>
+      <a class="btn" href="icephss-email-invitation.html">Open email invitation ↗</a>
+      <a class="btn ghost" href="mailto:?subject=You%27re%20invited%20—%20ICEPHSS%2725%20at%20KARE&amp;body=Join%20us%20at%20ICEPHSS%2725%2C%2020-22%20Feb%202025%2C%20KARE.%20Details%3A%20info%40icephss.com">Share by email</a>
+    </div>
+    <div class="note"><span class="dot" style="background:var(--green)"></span><div><p class="mono">22 Jan · Acceptance</p><h3>Paper ICE25-P104 accepted 🎉</h3><p>Reviewers praised the classroom evidence. Register by 25 Jan and upload the full paper by 10 Feb.</p></div></div>
+    <div class="note"><span class="dot" style="background:var(--verm)"></span><div><p class="mono">Action needed · Registration</p><h3>Your slot is held until 25 Jan</h3><p>Accepted authors must register to confirm presentation. Early Academic rate: $200.</p></div></div>
+    <div class="note"><span class="dot" style="background:#F59E0B"></span><div><p class="mono">Review update</p><h3>Paper ICE25-P219 is with reviewers</h3><p>Decision expected 22 Jan. No action needed from you.</p></div></div>
+  </section>
+</main>
+</div>
+<footer>
+  <span class="mono">ICEPHSS'25 · Evolving Perspectives · KARE · 20—22 Feb 2025</span>
+  <a href="icephss-design-preview.html">← Home</a><a href="icephss-register-preview.html">Register ↗</a><a href="mailto:info@icephss.com">info@icephss.com ↗</a>
+</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(name){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+name));}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.goto);window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}));
+$$('[data-count]').forEach(el=>{const end=+el.dataset.count;if(RM){el.textContent=end;return}let n=0;const step=Math.max(1,Math.round(end/30));const t=setInterval(()=>{n+=step;if(n>=end){n=end;clearInterval(t)}el.textContent=n},30)});
+const abs=$('#pabstract');abs.addEventListener('input',()=>{const w=abs.value.trim()?abs.value.trim().split(/\s+/).length:0;$('#wordCount').textContent=w+' / 300 words';$('#wordCount').style.color=w>300?'var(--verm)':''});
+$('#paperForm').addEventListener('submit',e=>{e.preventDefault();
+ const title=$('#ptitle').value.trim(),track=$('#ptrack').value,authors=$('#pauthors').value.trim(),words=abs.value.trim()?abs.value.trim().split(/\s+/).length:0;
+ const err=$('#submitError'),ok=$('#submitSuccess');ok.style.display='none';
+ const problems=[];if(!title)problems.push('paper title');if(!track)problems.push('track');if(!authors)problems.push('authors');if(words<50)problems.push('abstract (min 50 words in preview)');if(words>300)problems.push('abstract over 300 words');if(!$('#poriginal').checked)problems.push('originality confirmation');
+ if(problems.length){err.textContent='Please complete: '+problems.join(', ')+'.';err.style.display='block';err.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
+ err.style.display='none';
+ const id='ICE25-P'+Math.floor(300+Math.random()*600);
+ ok.innerHTML='✓ Submitted (DEMO). Paper ID <b>'+id+'</b> — “'+title.replace(/</g,'&lt;')+'” · '+track+'. Status: <b>Submitted → Under review</b>. In the live site this saves to the database and emails you a receipt.';
+ ok.style.display='block';ok.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});});
+$('#saveDraft').addEventListener('click',()=>{const ok=$('#submitSuccess');ok.textContent='Draft saved in preview (DEMO) — nothing was sent anywhere.';ok.style.display='block';});
+</script>
+</body></html>

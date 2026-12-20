@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICEPHSS'25 — Evolving Perspectives</title>
+<meta name="description" content="International Conference on Evolving Perspectives in Humanities and Social Sciences — Theory, Practice and Transformation. KARE, 20–22 February 2025.">
+<meta name="theme-color" content="#0A0A0A"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-size='38' font-weight='900' fill='%23FF4D00' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F2ED;--ink:#0A0A0A;--blue:#1B2CC1;--verm:#FF4D00;--line:#0A0A0A;--ease:cubic-bezier(.22,1,.36,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--ink) var(--paper)}
+::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}::-webkit-scrollbar-thumb{background:var(--ink)}::-webkit-scrollbar-thumb:hover{background:var(--verm)}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--verm);color:#fff}
+:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:5px;background:var(--verm);width:0;z-index:120}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;border:2px solid var(--verm);border-radius:50%;pointer-events:none;z-index:110;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;display:none}
+.cursor.big{width:72px;height:72px;background:rgba(255,77,0,.14)}
+@media(pointer:fine){.cursor{display:block}}
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:10px;align-items:center}
+.rail a{width:11px;height:11px;border:2px solid var(--ink);background:var(--paper);display:block;transition:.25s}
+.rail a.on{background:var(--verm);transform:rotate(45deg) scale(1.25)}
+.rail span{writing-mode:vertical-rl;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+@media(max-width:900px){.rail{display:none}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid var(--line);padding:10px 20px;position:sticky;top:0;background:rgba(242,242,237,.88);backdrop-filter:blur(12px);z-index:60}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.03em}.logo em{color:var(--blue);font-style:normal}
+nav{display:flex;gap:22px}nav a{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:0;background:var(--verm);transition:width .3s var(--ease)}
+nav a:hover::after{width:100%}
+.reg{display:inline-block;background:var(--verm);color:#fff;padding:9px 16px;font-weight:800;text-transform:uppercase;font-size:12px;border:2px solid var(--line);box-shadow:4px 4px 0 var(--ink);transition:box-shadow .2s}
+.reg:hover{box-shadow:1px 1px 0 var(--ink)}
+.hero{position:relative;border-bottom:2px solid var(--line);padding:26px 20px 0;overflow:hidden;isolation:isolate}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
+.hero-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.sticker{display:inline-block;background:var(--blue);color:#fff;padding:6px 12px;transform:rotate(-3deg);font-weight:800;text-transform:uppercase;font-size:12px;border:2px solid var(--line);box-shadow:4px 4px 0 var(--ink)}
+.sticker.v{background:var(--verm);transform:rotate(2deg)}
+.clock{border:2px solid var(--ink);background:var(--paper);padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700}
+.clock b{color:var(--verm)}
+h1{font-size:clamp(58px,14.2vw,214px);line-height:.8;font-weight:900;letter-spacing:-.045em;text-transform:uppercase;margin:22px -10px 0;white-space:nowrap}
+h1 .line{display:block}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(70px) rotate(3deg);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes rise{to{opacity:1;transform:translateY(0) rotate(0)}}
+h1 .outline{color:transparent;-webkit-text-stroke:3px var(--ink);transition:color .5s}
+h1 .outline:hover{color:var(--ink)}
+h1 .blue{color:var(--blue)}
+h1 .fillword{background:linear-gradient(var(--verm),var(--verm)) left bottom/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size .8s var(--ease)}
+h1 .fillword:hover{background-size:100% 100%;color:transparent}
+.rotator{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:18px;font-weight:900;text-transform:uppercase;font-size:clamp(18px,3vw,34px);letter-spacing:-.02em}
+.rotator .word{color:#fff;background:var(--ink);padding:2px 14px;min-width:8ch;text-align:center;transition:.3s}
+.rotator .word.swap{transform:translateY(8px);opacity:0}
+.hero-sub{display:grid;grid-template-columns:1.2fr .8fr;border-top:2px solid var(--line);margin-top:24px;background:rgba(242,242,237,.72)}
+.hero-sub>div{padding:20px 20px 24px 0}.hero-sub>div+div{border-left:2px solid var(--line);padding-left:20px}
+.hero-sub p{font-size:clamp(17px,2vw,23px);font-weight:600;line-height:1.25;max-width:34ch}
+.bigdate{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,58px);line-height:.95;text-transform:uppercase}
+.bigdate span{color:var(--verm)}
+.vert{position:absolute;right:10px;top:150px;writing-mode:vertical-rl;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;z-index:2}
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:2px solid var(--line);padding:10px 0}
+.ticker-track{display:flex;width:max-content;font-weight:900;text-transform:uppercase;font-size:20px;will-change:transform}
+.ticker-track span{padding:0 18px;white-space:nowrap}.ticker-track i{color:var(--verm);font-style:normal}
+.sec{border-bottom:2px solid var(--line);position:relative}
+.sec-head{display:flex;align-items:baseline;gap:16px;padding:20px 20px 14px}
+.sec-head .no{font-family:"JetBrains Mono",monospace;font-weight:700;background:var(--ink);color:var(--paper);padding:3px 8px;font-size:12px}
+.sec-head h2{font-size:clamp(34px,5.5vw,72px);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.9}
+.sec-head .note{margin-left:auto;text-align:right}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.manifesto{padding:12px 20px 36px;font-size:clamp(26px,4vw,54px);font-weight:800;line-height:1.06;letter-spacing:-.02em;max-width:24ch}
+.manifesto em{color:var(--blue);font-style:normal}
+.manifesto .hl{background:var(--verm);color:#fff;padding:0 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.manifesto .w{display:inline-block;opacity:.14;transition:opacity .4s}
+.manifesto .w.lit{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line)}
+.stat{padding:20px;border-right:2px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-size:clamp(40px,6vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.stat b i{color:var(--verm);font-style:normal}
+.track{border-top:1.5px solid var(--line)}
+.track-head{display:grid;grid-template-columns:70px 1fr 120px auto;align-items:center;gap:16px;padding:14px 20px;cursor:pointer;width:100%;background:none;border:none;text-align:left;color:inherit;position:relative;overflow:hidden}
+.track-head::before{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease)}
+.track-head>*{position:relative;z-index:1}
+.track-head:hover::before,.track.open .track-head::before{transform:scaleY(1)}
+.track-head:hover,.track.open .track-head{color:#fff}
+.track .idx{font-family:"JetBrains Mono",monospace;font-weight:700}
+.track h3{font-size:clamp(24px,4vw,46px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+.track .motif{width:120px;height:44px}
+.track .plus{font-size:30px;font-weight:900;transition:transform .3s}
+.track.open .plus{transform:rotate(45deg)}
+.track-body{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);background:var(--blue);color:#fff}
+.track-body ul{padding:4px 20px 20px 106px}
+.track-body li{list-style:none;font-weight:600;padding:6px 0;border-top:1px dashed rgba(255,255,255,.4);display:flex;justify-content:space-between;gap:12px}
+.lineup{background:var(--ink);color:var(--paper)}.lineup .sec-head .no{background:var(--verm);color:#fff}
+.draghint{padding:0 20px 8px;color:#B9B9B0}
+.hscroll{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;padding:10px 20px 34px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll.dragging{cursor:grabbing;scroll-snap-type:none}
+.speaker{flex:0 0 min(560px,86vw);scroll-snap-align:start;border:2px solid #333;border-left:none;padding:26px;position:relative;overflow:hidden;background:#0A0A0A;transition:background .35s}
+.speaker:first-child{border-left:2px solid #333}
+.speaker:hover{background:var(--blue)}
+.speaker .idx{font-family:"JetBrains Mono",monospace;color:var(--verm);font-weight:700}
+.speaker .art{height:150px;margin:18px 0;border:2px solid #333;position:relative;overflow:hidden}
+.speaker:hover .art{border-color:#fff}
+.speaker h3{font-size:clamp(32px,4.6vw,58px);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.9}
+.speaker p{color:#B9B9B0;font-weight:600;margin-top:10px;max-width:52ch}
+.speaker:hover p{color:#DCE1FF}
+.speaker .ghost{position:absolute;right:-10px;bottom:-38px;font-size:170px;font-weight:900;color:transparent;-webkit-text-stroke:2px #2c2c2c;line-height:1;pointer-events:none}
+.speaker:hover .ghost{-webkit-text-stroke-color:rgba(255,255,255,.35)}
+.controls{display:flex;flex-wrap:wrap;gap:0;border-top:2px solid var(--line)}
+.controls .days{display:flex;flex:1;min-width:320px}
+.days button{flex:1;background:#fff;color:var(--ink);border:none;border-right:2px solid var(--line);padding:16px 8px;font-weight:900;text-transform:uppercase;font-size:clamp(15px,2.2vw,24px);cursor:pointer;transition:background-color .15s,color .15s}
+.days button:hover:not(.on){background:var(--paper);color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.days button.on{background:var(--verm);color:#fff}
+.tools{display:flex;flex-wrap:wrap}
+.tools select,.tools input{border:none;border-left:2px solid var(--line);background:#fff;padding:14px;font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;min-width:150px}
+.board{display:none}.board.on{display:block}
+.slot{border-top:1.5px solid var(--line)}
+.slot-head{display:grid;grid-template-columns:170px 1fr auto auto;gap:16px;padding:15px 20px;align-items:baseline;width:100%;background:none;border:none;text-align:left;cursor:pointer;color:inherit}
+.slot-head:hover{background:#fff}
+.slot time{font-family:"JetBrains Mono",monospace;font-weight:700}
+.slot h4{font-size:clamp(18px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.slot .tag{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;border:1.5px solid var(--line);padding:3px 8px;white-space:nowrap}
+.slot .chev{font-weight:900;color:var(--verm);transition:transform .3s}
+.slot.open .chev{transform:rotate(45deg)}
+.slot.key{background:var(--blue);color:#fff}.slot.key .tag{border-color:#fff}.slot.key .chev{color:#fff}
+.slot-body{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.slot-body p{padding:0 20px 18px 206px;font-weight:600;max-width:76ch}
+.slot.hide{display:none}
+.empty{display:none;padding:26px 20px;font-weight:800;text-transform:uppercase}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);perspective:1200px}
+.ticket{border-top:2px solid var(--line);border-right:2px solid var(--line);padding:26px 22px 34px;position:relative;background:#fff;transform-style:preserve-3d;transition:box-shadow .3s;will-change:transform}
+.ticket:last-child{border-right:none}
+.ticket::before,.ticket::after{content:"";position:absolute;left:-14px;width:26px;height:26px;background:var(--paper);border:2px solid var(--line);border-radius:50%;z-index:2}
+.ticket::before{top:104px}.ticket::after{bottom:-14px}
+.ticket .price{font-size:clamp(52px,6.4vw,92px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.ticket .price sup{font-size:.4em;color:var(--verm)}
+.ticket h3{text-transform:uppercase;font-weight:900;font-size:20px;margin:10px 0}
+.ticket p{font-weight:600;color:#444}
+.ticket .barcode{height:44px;margin-top:22px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 7px,currentColor 7px 8px,transparent 8px 14px)}
+.ticket.hot{background:var(--verm);color:#fff}.ticket.hot p{color:#FFE3D6}.ticket.hot .price sup{color:#fff}
+.venue{display:grid;grid-template-columns:1.1fr .9fr}.venue>div{padding:28px 20px 38px}
+.venue .map{border-left:2px solid var(--line);background:var(--blue);color:#fff;position:relative;overflow:hidden;min-height:340px;background-image:linear-gradient(rgba(255,255,255,.18) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.18) 1.5px,transparent 1.5px);background-size:44px 44px}
+.ring{position:absolute;border:2px solid rgba(255,255,255,.55);border-radius:50%;animation:pulse 3.2s ease-out infinite}
+@keyframes pulse{from{width:20px;height:20px;opacity:1}to{width:340px;height:340px;opacity:0}}
+.pin{position:absolute;left:54%;top:36%;background:var(--verm);color:#fff;font-weight:900;padding:10px 14px;border:2px solid var(--ink);transform:rotate(-4deg);box-shadow:5px 5px 0 var(--ink);z-index:2}
+.venue h3{font-size:clamp(38px,5.4vw,74px);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.04em}
+.venue p{font-weight:600;font-size:18px;margin-top:14px;max-width:44ch}
+details{border-top:1.5px solid var(--line);padding:16px 20px}
+summary{font-weight:900;text-transform:uppercase;font-size:clamp(17px,2.4vw,26px);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--verm);transition:transform .3s}
+details[open ] summary::after{transform:rotate(45deg)}
+details p{font-weight:600;padding-top:10px;max-width:72ch}
+.cta{background:var(--blue);color:#fff;padding:54px 20px;border-bottom:2px solid var(--line);position:relative;overflow:hidden}
+.cta h2{font-size:clamp(44px,8vw,118px);font-weight:900;text-transform:uppercase;line-height:.85;letter-spacing:-.045em}
+.cta h2 span{color:transparent;-webkit-text-stroke:2.5px #fff}
+.cta .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-top:26px}
+.cta .reg{background:#fff;color:var(--ink);font-size:15px;padding:14px 24px}
+footer{background:var(--ink);color:var(--paper);padding:36px 20px 22px;overflow:hidden}
+footer .giant{font-size:clamp(56px,12.5vw,190px);font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.82;white-space:nowrap}
+footer .giant span{color:transparent;-webkit-text-stroke:2.5px var(--paper)}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1.5px solid #333;margin-top:26px;padding-top:16px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:none}.stat{border-top:2px solid var(--line)}}
+@media(max-width:760px){nav{display:none}.hero-sub,.venue{grid-template-columns:1fr}.hero-sub>div+div{border-left:none;border-top:2px solid var(--line);padding-left:0}.tickets{grid-template-columns:1fr}.ticket{border-right:none}.slot-head{grid-template-columns:92px 1fr auto}.slot .tag{display:none}.slot-body p{padding-left:20px}.track-head{grid-template-columns:52px 1fr auto}.track .motif{display:none}.track-body ul{padding-left:20px}.vert{display:none}h1{white-space:normal;font-size:16.5vw}.tools select,.tools input{flex:1;border-top:2px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}h1 .ch{transform:none}.reveal{opacity:1;transform:none}.manifesto .w{opacity:1}}
+@media print{.topbar,.ticker,.rail,.progress,.cursor,.grain,.controls,.cta .reg{display:none!important}body{background:#fff}.board{display:block!important}.track-body,.slot-body{max-height:none!important}section{break-inside:avoid}}
+
+/* --- v4: every data type gets its own form --- */
+.stats .stat:nth-child(1){background:var(--ink);color:var(--paper)}
+.stats .stat:nth-child(2){background:var(--blue);color:#fff}
+.stats .stat:nth-child(3){background:var(--verm);color:#fff}
+.stats .stat:nth-child(4){background:#fff}
+.stats .stat:nth-child(2) b i,.stats .stat:nth-child(3) b i{color:#fff}
+.stats .stat b{font-size:clamp(56px,8vw,118px)}
+.dates{background:var(--blue);color:#fff}
+.dates .sec-head .no{background:var(--verm);color:#fff}
+.dates .note{color:#C9D2FF}
+.lane{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 44px;scrollbar-width:none;position:relative}
+.lane::-webkit-scrollbar{display:none}
+.lane::before{content:"";position:absolute;left:20px;right:20px;top:118px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 26px);opacity:.55}
+.mile{flex:0 0 min(268px,78vw);scroll-snap-align:start;padding-right:34px;position:relative}
+.mile .when{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9D2FF}
+.mile .day{font-size:clamp(84px,10vw,138px);font-weight:900;line-height:.82;letter-spacing:-.06em;margin:8px 0 2px}
+.mile .mon{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1}
+.mile .mon span{color:var(--verm);background:#fff;padding:0 8px}
+.mile .dot{width:22px;height:22px;background:var(--verm);border:3px solid #fff;transform:rotate(45deg);margin:26px 0 20px;position:relative;z-index:1}
+.mile h3{font-size:23px;font-weight:900;text-transform:uppercase;line-height:1.02;max-width:12ch}
+.mile p{font-weight:600;color:#DCE1FF;margin-top:8px;max-width:28ch}
+.mile .status{display:inline-block;margin-top:14px;border:2px solid #fff;padding:4px 10px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.mile.final .day{color:var(--verm);-webkit-text-stroke:2px #fff;font-size:clamp(62px,7vw,96px);white-space:nowrap}
+.mile.final .status{background:var(--verm);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+#programme{background:#fff}
+.slot time{background:var(--ink);color:var(--paper);padding:7px 10px;justify-self:start}
+.slot.key time{background:var(--verm);color:#fff}
+#register{background:var(--verm)}
+#register .sec-head{color:#fff}#register .sec-head .no{background:var(--ink);color:#fff}
+.ticket .split{display:flex;justify-content:space-between;border-top:2px dashed currentColor;margin-top:18px;padding-top:12px;font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase}
+.ticket .split b{font-size:22px}
+.downloads{background:var(--ink);color:var(--paper)}
+.downloads .sec-head .no{background:var(--verm);color:#fff}
+.file-row{display:grid;grid-template-columns:86px 1fr auto auto;gap:18px;align-items:center;padding:20px;border-top:1.5px solid #333}
+.file-row:hover{background:var(--blue)}
+.file-row .ext{font-weight:900;font-size:30px;color:var(--verm)}
+.file-row h3{font-size:clamp(20px,3vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.file-row .meta{font-family:"JetBrains Mono",monospace;font-size:12px;color:#B9B9B0;text-transform:uppercase}
+.file-row .dl{border:2px solid var(--paper);padding:10px 16px;font-weight:900;text-transform:uppercase}
+.committee{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line)}
+.committee div{padding:24px 20px;border-right:2px solid var(--line)}
+.committee div:last-child{border-right:none;background:var(--blue);color:#fff}
+.committee b{display:block;font-size:clamp(44px,6vw,82px);font-weight:900;line-height:.9;letter-spacing:-.05em}
+.contact{background:var(--blue);color:#fff;padding:44px 20px;border-bottom:2px solid var(--line);overflow:hidden}
+.contact .bigmail{display:block;font-size:clamp(30px,6.2vw,92px);font-weight:900;letter-spacing:-.045em;line-height:.95;text-transform:uppercase;word-break:break-all}
+.contact .bigmail span{color:transparent;-webkit-text-stroke:2px #fff}
+.contact .bigmail:hover span{color:var(--verm);-webkit-text-stroke-color:var(--verm)}
+@media(max-width:760px){.committee{grid-template-columns:1fr}.committee div{border-right:none;border-top:2px solid var(--line)}.file-row{grid-template-columns:58px 1fr auto}.file-row .meta{display:none}.lane::before{top:104px}}
+
+/* --- v5: hero data, isolated modules (no plain meta line) --- */
+.hero-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;border-top:2px solid var(--line);margin-top:24px;padding:18px 0 4px;background:rgba(242,242,237,.72)}
+.hero-intro p{font-size:clamp(17px,2vw,23px);font-weight:600;line-height:1.25;max-width:36ch}
+.hero-intro .mono{text-align:right;color:var(--blue)}
+.modules{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:18px 0 26px}
+.mod{border:2px solid var(--line);background:#fff;padding:16px;position:relative;box-shadow:6px 6px 0 var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease);min-width:0}
+.mod:hover{transform:translate(-3px,-5px);box-shadow:11px 12px 0 var(--ink)}
+.mod .tag{display:flex;justify-content:space-between;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.mod .tag i{font-style:normal;color:var(--verm)}
+.mod-date{grid-column:span 2}
+.mod-venue{grid-column:span 2;background:var(--blue);color:#fff;background-image:linear-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.16) 1.5px,transparent 1.5px);background-size:34px 34px}
+.mod-venue .tag i{color:#FFB59A}
+.mod-status{grid-column:span 2;background:var(--ink);color:var(--paper);overflow:hidden}
+.mod-count{grid-column:span 2}
+.mod-count.key{background:var(--verm);color:#fff}
+.mod-count.trk{background:var(--blue);color:#fff}
+.mod-count.adv{background:#fff}
+.mod-count .tag i{color:inherit;opacity:.75}
+.cal-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cal-head b{font-size:clamp(30px,3.4vw,46px);font-weight:900;letter-spacing:-.04em;line-height:.9;text-transform:uppercase}
+.cal-head b span{color:var(--verm)}
+.cal-head .yr{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:24px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.cal span{font-family:"JetBrains Mono",monospace;font-size:10px;text-align:center;padding:3px 0;color:#666;text-transform:uppercase}
+.cal b{border:1.5px solid var(--line);text-align:center;padding:7px 0;font-size:15px;background:var(--paper)}
+.cal b.on{background:var(--verm);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.cal-note{margin-top:12px;font-weight:700;font-size:14px}
+.edition-badge{display:inline-block;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:5px 12px;font-weight:900;transform:rotate(-2deg);font-size:18px;letter-spacing:-.02em}
+.edition-badge em{color:var(--verm);font-style:normal}
+.venue-name{font-size:clamp(30px,3.4vw,46px);font-weight:900;letter-spacing:-.04em;line-height:.92;text-transform:uppercase;margin-top:14px}
+.venue-sub{font-weight:600;color:#DCE1FF;margin-top:8px;font-size:14px;line-height:1.35}
+.pin-dot{display:inline-block;width:12px;height:12px;background:var(--verm);border:2px solid #fff;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.stamp{display:inline-block;border:3px solid var(--verm);color:var(--verm);padding:5px 12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-3deg);font-size:17px;background:rgba(255,77,0,.08)}
+.since-num{font-size:clamp(38px,4.4vw,62px);font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:14px}
+.since-num small{font-size:15px;letter-spacing:0;text-transform:uppercase;color:#B9B9B0;font-weight:800}
+.tba{display:inline-flex;align-items:center;gap:9px;margin-top:14px;border:2px solid var(--paper);border-radius:999px;padding:7px 14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.tba i{width:10px;height:10px;border-radius:50%;background:var(--verm);animation:tbapulse 1.6s ease-in-out infinite}
+@keyframes tbapulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+.count-num{font-size:clamp(54px,6.4vw,92px);font-weight:900;letter-spacing:-.06em;line-height:.88}
+.count-lab{font-weight:900;text-transform:uppercase;font-size:17px;margin-top:6px}
+.count-vis{margin-top:14px;min-height:26px;display:flex;align-items:end;gap:6px}
+.count-vis .dot5{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.count-vis .bar9{flex:1;background:#fff;border:1.5px solid var(--ink);min-height:8px}
+.count-vis .sq18{width:13px;height:13px;background:var(--ink);flex:none}
+.count-vis.wrap{flex-wrap:wrap;align-items:center;max-width:190px}
+@media(max-width:980px){.modules{grid-template-columns:repeat(2,1fr)}.mod-date,.mod-status{grid-column:span 2}.mod-venue,.mod-count{grid-column:span 1}}
+@media(max-width:560px){.hero-intro{flex-direction:column;align-items:start}.hero-intro .mono{text-align:left}.modules{gap:11px}.mod{padding:13px;box-shadow:4px 4px 0 var(--ink)}.mod-venue{grid-column:span 2}.mod-count.adv{grid-column:span 2}.venue-name{font-size:34px}}
+/* --- v5: Key Dates back to clean v3 presentation (no lane) --- */
+.dates{background:var(--paper);color:var(--ink)}
+.dates .sec-head .no{background:var(--ink);color:var(--paper)}
+.dates .note{color:inherit}
+.kd{border-top:2px solid var(--line)}
+.kd-row{display:grid;grid-template-columns:210px 1fr auto;gap:20px;align-items:baseline;padding:17px 20px;border-bottom:1.5px solid var(--line);transition:background .2s}
+.kd-row:hover{background:#fff}
+.kd-row time{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.kd-row time b{color:var(--blue)}
+.kd-row h3{font-size:clamp(19px,2.6vw,30px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.kd-row p{font-weight:600;color:#444;margin-top:4px}
+.kd-row .st{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;border:1.5px solid var(--line);padding:4px 10px;white-space:nowrap}
+.kd-row.main{background:var(--ink);color:var(--paper)}
+.kd-row.main time b{color:var(--verm)}
+.kd-row.main p{color:#B9B9B0}
+.kd-row.main .st{background:var(--verm);border-color:var(--verm);color:#fff}
+@media(max-width:700px){.kd-row{grid-template-columns:1fr auto;gap:6px 14px}.kd-row time{grid-column:1/-1}}
+
+
+/* --- v6: signup / interest forms (email fields deliberately plain, no animation) --- */
+.signup{background:var(--ink);color:var(--paper);padding:54px 20px 64px;border-bottom:2px solid var(--line);overflow:hidden;position:relative}
+.signup-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,72px);align-items:start;max-width:1440px;margin:0 auto}
+.signup-kicker{display:inline-block;background:var(--verm);color:#fff;border:2px solid var(--paper);box-shadow:5px 5px 0 var(--blue);padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg)}
+.signup h2{font-size:clamp(48px,7.5vw,112px);font-weight:900;line-height:.86;letter-spacing:-.05em;text-transform:uppercase;margin-top:24px}
+.signup h2 span{display:block;color:transparent;-webkit-text-stroke:2.5px var(--paper)}
+.signup h2 em{color:var(--verm);font-style:normal}
+.signup-copy{font-size:clamp(17px,2vw,22px);font-weight:600;line-height:1.35;max-width:34ch;margin-top:24px;color:#D8D8D0}
+.signup-points{margin-top:28px;border-top:1.5px solid #333}
+.signup-points li{list-style:none;display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1.5px solid #333;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.signup-points b{color:var(--verm);font-family:"JetBrains Mono",monospace;font-size:12px}
+.interest-form{background:var(--paper);color:var(--ink);border:3px solid var(--paper);box-shadow:12px 12px 0 var(--verm);padding:clamp(22px,3vw,38px);position:relative}
+.interest-form::before{content:"NEXT EDITION / INTEREST";position:absolute;top:-17px;right:22px;background:var(--blue);color:#fff;border:2px solid var(--ink);padding:6px 11px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.12em}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.field label i{color:var(--verm);font-style:normal}
+.field input,.field select{width:100%;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:15px 14px;font:700 16px Archivo,system-ui,sans-serif;border-radius:0;outline:none}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 13px) 50%;background-size:7px 7px;background-repeat:no-repeat;padding-right:42px}
+.field input:focus,.field select:focus{box-shadow:5px 5px 0 var(--blue)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--verm);box-shadow:5px 5px 0 var(--verm)}
+/* Jana: email place plain — no animation, no transition, no hover effect. */
+input.plain-email{transition:none!important;animation:none!important;transform:none!important}
+input.plain-email:hover{transform:none!important}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-weight:600;line-height:1.35;cursor:pointer}
+.consent input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--verm);margin-top:1px}
+.signup-submit{width:100%;margin-top:24px;background:var(--verm);color:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px 20px;font-size:clamp(18px,2.4vw,26px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.signup-submit:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.form-note{margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.55;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.form-error{display:none;margin-top:18px;border:2px solid var(--verm);background:#FFF0E8;padding:13px 15px;font-weight:800}
+.form-error.show{display:block}
+.form-success{display:none;margin-top:20px;background:var(--blue);color:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px}
+.form-success.show{display:block}
+.form-success strong{display:block;font-size:clamp(24px,3vw,38px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+.form-success p{font-weight:600;margin-top:9px;line-height:1.4}
+.form-success a{display:inline-block;margin-top:14px;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:10px 14px;font-weight:900;text-transform:uppercase}
+.footer-signup{display:grid;grid-template-columns:minmax(220px,.8fr) 1.6fr;gap:28px;align-items:end;border-top:1.5px solid #333;margin-top:30px;padding-top:26px}
+.footer-signup h3{font-size:clamp(28px,4vw,52px);font-weight:900;line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.footer-signup h3 span{color:var(--verm)}
+.footer-signup p{color:#B9B9B0;font-weight:600;margin-top:10px;line-height:1.4;max-width:38ch}
+.compact-form{display:grid;grid-template-columns:1fr 1.25fr auto;gap:0;border:2px solid var(--paper);background:#fff}
+.compact-form input{min-width:0;border:0;border-right:2px solid var(--ink);padding:16px 14px;font:700 15px Archivo,system-ui,sans-serif;color:var(--ink);border-radius:0;outline:none}
+.compact-form input:focus{box-shadow:inset 0 0 0 3px var(--blue)}
+.compact-form input[aria-invalid="true"]{box-shadow:inset 0 0 0 3px var(--verm)}
+.compact-form button{background:var(--verm);color:#fff;border:0;padding:16px 22px;font-weight:900;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.compact-status{grid-column:1/-1;display:none;padding:12px 14px;background:var(--blue);color:#fff;font-weight:800}
+.compact-status.show{display:block}
+.compact-status.error{background:var(--verm)}
+@media(max-width:900px){.signup-grid{grid-template-columns:1fr}.footer-signup{grid-template-columns:1fr}}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.compact-form{grid-template-columns:1fr}.compact-form input{border-right:0;border-bottom:2px solid var(--ink)}.compact-form button{padding:17px}.interest-form{box-shadow:7px 7px 0 var(--verm)}}
+
+
+/* --- v7: image slots, differentiated bands, register links --- */
+.img-slot{position:relative;border:2.5px solid var(--line);overflow:hidden;background:var(--blue);isolation:isolate}
+.img-slot svg.art-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.img-slot::after{content:"";position:absolute;inset:12px;border:2px dashed rgba(255,255,255,.85);z-index:1;pointer-events:none}
+.img-slot .slot-label{position:absolute;left:22px;bottom:20px;z-index:2;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:9px 13px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.img-slot .slot-label b{color:var(--verm)}
+.img-slot .slot-plus{position:absolute;right:24px;top:20px;z-index:2;width:44px;height:44px;border:2px solid #fff;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;background:rgba(10,10,10,.25)}
+.hero-photo{height:clamp(300px,44vw,560px);margin:0 0 26px;box-shadow:10px 10px 0 var(--ink)}
+.hero-photo .photo-caption{position:absolute;right:22px;bottom:20px;z-index:2;color:#fff;font-weight:900;text-transform:uppercase;font-size:clamp(20px,3.4vw,42px);letter-spacing:-.03em;text-align:right;line-height:.95;text-shadow:3px 3px 0 rgba(10,10,10,.55)}
+.speaker .art .slot-label{left:12px;bottom:12px;padding:6px 9px;font-size:10px;box-shadow:3px 3px 0 var(--ink)}
+.speaker .art::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(255,255,255,.7);pointer-events:none}
+.venue-photo{height:300px;margin-top:24px;box-shadow:8px 8px 0 var(--ink)}
+.gallery{background:var(--ink);color:var(--paper)}
+.gallery .sec-head .no{background:var(--verm);color:#fff}
+.gallery-grid{display:grid;grid-template-columns:1.35fr .85fr .85fr;gap:16px;padding:8px 20px 38px}
+.gallery-grid .img-slot{height:340px}
+.gallery-grid .img-slot:nth-child(2){background:var(--verm)}
+.gallery-grid .img-slot:nth-child(3){background:#fff}
+.gallery-grid .img-slot:nth-child(4){grid-column:span 2;height:240px;background:var(--paper)}
+.gallery-grid .img-slot:nth-child(5){height:240px;background:var(--blue)}
+@media(max-width:760px){.gallery-grid{grid-template-columns:1fr}.gallery-grid .img-slot,.gallery-grid .img-slot:nth-child(4){grid-column:auto;height:250px}.hero-photo .photo-caption{display:none}}
+.ticket .ticket-cta{display:inline-block;margin-top:20px;background:var(--ink);color:#fff;border:2px solid var(--ink);padding:12px 18px;font-weight:900;text-transform:uppercase;font-size:13px;box-shadow:4px 4px 0 rgba(10,10,10,.35);transition:transform .15s,box-shadow .15s}
+.ticket .ticket-cta:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(10,10,10,.35)}
+.ticket.hot .ticket-cta{background:#fff;color:var(--ink)}
+/* Differentiate: NOW ARGUING (vermilion strip, ink word) vs contact (paper) vs ARGUE IT OUT (ink) */
+.rotator{background:var(--verm);color:#fff;border:2.5px solid var(--line);box-shadow:7px 7px 0 var(--ink);padding:12px 16px;width:fit-content;max-width:100%}
+.rotator .word{background:var(--ink);color:#fff}
+.contact{background:var(--paper);color:var(--ink);background-image:linear-gradient(rgba(27,44,193,.12) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(27,44,193,.12) 1.5px,transparent 1.5px);background-size:44px 44px}
+.contact .mono{color:var(--blue);font-weight:700}
+.contact .bigmail{color:var(--blue)}
+.contact .bigmail span{color:transparent;-webkit-text-stroke:2px var(--blue)}
+.contact .bigmail:hover span{color:var(--verm);-webkit-text-stroke-color:var(--verm)}
+.cta{background:var(--ink);color:var(--paper)}
+.cta h2 span{color:transparent;-webkit-text-stroke:2.5px var(--verm)}
+.cta .reg{background:var(--verm);color:#fff}
+.board-note{padding:12px 20px;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+
+/* final audit polish */
+.skip{position:fixed;left:12px;top:-80px;z-index:200;background:var(--verm);color:#fff;font-weight:900;text-transform:uppercase;padding:12px 18px;border:2px solid var(--ink);transition:top .2s}
+.skip:focus{top:12px}
+nav a,footer a,.foot-row a{display:inline-flex;align-items:center;min-height:36px;padding-block:6px}
+input[type=checkbox]{min-width:24px;min-height:24px}
+@media(max-width:640px){nav a,footer a{min-height:40px}}
+</style></head><body><a class="skip" href="#top">Skip to content</a>
+<div class="progress" id="progress"></div><div class="grain" aria-hidden="true"></div><div class="cursor" id="cursor" aria-hidden="true"></div>
+<nav class="rail" aria-label="Section index"><span>Index</span>
+<a href="#top" data-s="top" aria-label="Top"></a><a href="#dates" data-s="dates" aria-label="Dates"></a><a href="#tracks" data-s="tracks" aria-label="Tracks"></a><a href="#speakers" data-s="speakers" aria-label="Speakers"></a><a href="#programme" data-s="programme" aria-label="Programme"></a><a href="#register" data-s="register" aria-label="Register"></a><a href="#venue" data-s="venue" aria-label="Venue"></a></nav>
+<header class="topbar"><a class="logo" href="#top">ICEPHSS<em>'25</em></a>
+<nav><a href="#dates">Dates</a><a href="#tracks">Tracks</a><a href="#speakers">Speakers</a><a href="#programme">Programme</a><a href="icephss-register-preview.html">Register</a><a href="#venue">Venue</a></nav>
+<a class="reg magnetic" href="icephss-register-preview.html">Register ↗</a></header>
+<main id="top">
+<section class="hero" id="hero">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="hero-meta"><span class="sticker" data-para="0.06">International Conference</span><span class="mono">KARE — Kalasalingam Academy of Research and Education</span><span class="clock" id="clock">IST --:--:--</span><span class="sticker v" data-para="-0.05">Archived edition</span></div>
+<div class="vert">Humanities — Social Sciences — Theory / Practice / Transformation</div>
+<h1 id="headline" aria-label="Evolving Perspectives"></h1>
+<div class="rotator"><span>Now arguing</span><span class="word" id="rotWord">Literature</span><span aria-hidden="true">↗</span></div>
+<div class="hero-intro"><p>Theory, Practice and Transformation — three days on where the humanities and social sciences go next.</p><span class="mono">Edition data<br>each fact, isolated ↓</span></div>
+<div class="modules" aria-label="Conference edition data">
+<article class="mod mod-date reveal"><div class="tag"><span>When</span><i>D/01</i></div>
+<div class="cal-head"><b>20—22 <span>Feb</span></b><span class="yr">2025</span></div>
+<div class="cal" aria-label="February 2025, conference days 20, 21 and 22 highlighted"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><b>17</b><b>18</b><b>19</b><b class="on">20</b><b class="on">21</b><b class="on">22</b><b>23</b></div>
+<p class="cal-note">Thu—Sat · three conference days</p></article>
+<article class="mod mod-venue reveal"><div class="tag"><span>Where / Edition</span><i>D/02</i></div>
+<span class="edition-badge">ICEPHSS<em>'25</em></span>
+<div class="venue-name"><span class="pin-dot" aria-hidden="true"></span>KARE<br>Campus</div>
+<p class="venue-sub">Kalasalingam Academy of Research and Education</p></article>
+<article class="mod mod-status reveal"><div class="tag"><span>Status</span><i>D/03</i></div>
+<span class="stamp">Archived edition</span>
+<div class="since-num"><span id="sinceDays">—</span> <small>days since<br>it concluded</small></div>
+<span class="tba"><i aria-hidden="true"></i>Next edition — TBA</span></article>
+<article class="mod mod-count key reveal"><div class="tag"><span>Speakers</span><i>D/04</i></div>
+<div class="count-num"><span data-count="5">0</span></div><div class="count-lab">Keynotes</div>
+<div class="count-vis" aria-hidden="true"><span class="dot5"></span><span class="dot5"></span><span class="dot5"></span><span class="dot5"></span><span class="dot5"></span></div></article>
+<article class="mod mod-count trk reveal"><div class="tag"><span>Programme</span><i>D/05</i></div>
+<div class="count-num"><span data-count="9">0</span></div><div class="count-lab">Tracks</div>
+<div class="count-vis" aria-hidden="true"><span class="bar9" style="height:10px"></span><span class="bar9" style="height:16px"></span><span class="bar9" style="height:12px"></span><span class="bar9" style="height:22px"></span><span class="bar9" style="height:14px"></span><span class="bar9" style="height:26px"></span><span class="bar9" style="height:18px"></span><span class="bar9" style="height:12px"></span><span class="bar9" style="height:20px"></span></div></article>
+<article class="mod mod-count adv reveal"><div class="tag"><span>Guidance</span><i>D/06</i></div>
+<div class="count-num"><span data-count="18">0</span></div><div class="count-lab">Advisors</div>
+<div class="count-vis wrap" aria-hidden="true"><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span><span class="sq18"></span></div></article>
+</div>
+<figure class="img-slot hero-photo reveal" role="img" aria-label="Placeholder for hero conference photograph, recommended 1600 by 900 pixels">
+<svg class="art-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#1B2CC1"/><circle cx="1180" cy="240" r="190" fill="#FF4D00"/><circle cx="1180" cy="240" r="265" fill="none" stroke="#F2F2ED" stroke-width="5" stroke-dasharray="18 14"/><path d="M0 900V560a200 200 0 0 1 400 0v340M360 900V470a240 240 0 0 1 480 0v430M780 900V590a180 180 0 0 1 360 0v310M1120 900V500a230 230 0 0 1 460 0v400" fill="none" stroke="#F2F2ED" stroke-width="26"/><path d="M0 900h1600" stroke="#0A0A0A" stroke-width="34"/><path d="M80 180h520M80 240h360" stroke="#F2F2ED" stroke-width="16"/><circle cx="180" cy="420" r="26" fill="#F2F2ED"/><circle cx="300" cy="420" r="26" fill="#FF4D00"/><circle cx="420" cy="420" r="26" fill="#F2F2ED"/></svg>
+<span class="slot-plus" aria-hidden="true">+</span>
+<figcaption class="slot-label">Drop hero photo here · <b>1600 × 900</b></figcaption>
+<span class="photo-caption">Campus /<br>conference<br>photo</span></figure>
+</section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
+<section class="sec" data-sec="top"><div class="sec-head reveal"><span class="no">01</span><h2>The Point</h2><span class="note mono">Not another<br>ceremony</span></div>
+<p class="manifesto" id="manifesto">What happens to language, culture &amp; society when everything changes at once? We came to argue it out.</p>
+<div class="stats">
+<div class="stat reveal"><b><span data-count="3">0</span><i>.</i></b><span class="mono">Days of argument</span></div>
+<div class="stat reveal"><b><span data-count="9">0</span><i>/</i></b><span class="mono">Thrust areas</span></div>
+<div class="stat reveal"><b><span data-count="5">0</span><i>↗</i></b><span class="mono">Keynote speakers</span></div>
+<div class="stat reveal"><b><span data-count="18">0</span><i>+</i></b><span class="mono">Advisors</span></div>
+</div></section>
+<section class="sec dates" id="dates" data-sec="dates"><div class="sec-head reveal"><span class="no">02</span><h2>Key Dates</h2><span class="note mono">2025 edition<br>all closed</span></div>
+<div class="kd">
+<div class="kd-row reveal"><time>10 <b>Jan</b> 2025</time><div><h3>Abstract submission</h3><p>Last date to submit your abstract.</p></div><span class="st">Closed</span></div>
+<div class="kd-row reveal"><time>22 <b>Jan</b> 2025</time><div><h3>Acceptance notification</h3><p>Authors hear whether their abstract is in.</p></div><span class="st">Closed</span></div>
+<div class="kd-row reveal"><time>25 <b>Jan</b> 2025</time><div><h3>Last date of registration</h3><p>Registration closes for the 2025 edition.</p></div><span class="st">Closed</span></div>
+<div class="kd-row reveal"><time>10 <b>Feb</b> 2025</time><div><h3>Full paper submission</h3><p>Complete papers due from accepted authors.</p></div><span class="st">Closed</span></div>
+<div class="kd-row main reveal"><time>20—22 <b>Feb</b> 2025</time><div><h3>Conference days</h3><p>Three days at KARE — keynotes, papers, panels, posters.</p></div><span class="st">Concluded</span></div>
+</div></section>
+<section class="sec" id="tracks" data-sec="tracks"><div class="sec-head reveal"><span class="no">03</span><h2>Tracks /09</h2><span class="note mono">Open a track<br>see its motif</span></div><div id="trackList"></div></section>
+<section class="sec lineup" id="speakers" data-sec="speakers"><div class="sec-head reveal"><span class="no">04</span><h2>Keynotes</h2><span class="note mono">Line-up<br>2025</span></div>
+<p class="draghint mono">Drag sideways → · generated art panels, no fake photos</p>
+<div class="hscroll" id="speakerScroll" tabindex="0" aria-label="Keynote speakers, horizontally scrollable"></div></section>
+<section class="sec" id="programme" data-sec="programme"><div class="sec-head reveal"><span class="no">05</span><h2>Programme</h2><span class="note mono">Search · filter<br>expand sessions</span></div>
+<div class="controls">
+<div class="days" role="tablist"><button class="on" data-d="0">Day 01 — Thu 20</button><button data-d="1">Day 02 — Fri 21</button><button data-d="2">Day 03 — Sat 22</button></div>
+<div class="tools">
+<select id="tagFilter" aria-label="Filter by session type"><option value="">All types</option><option>Keynote</option><option>Papers</option><option>Panel</option><option>Workshop</option><option>Posters</option><option>Check-in</option><option>Closing</option></select>
+<input id="search" type="search" placeholder="Search sessions…" aria-label="Search sessions">
+</div></div>
+<div id="boards"></div><div class="board-note mono"><span id="boardDayLabel">Showing Day 01 — Thu 20 Feb</span><span>One day at a time · no duplicates</span></div><p class="empty" id="empty">No sessions match — clear search/filter.</p></section>
+<section class="sec" id="register" data-sec="register"><div class="sec-head reveal"><span class="no">06</span><h2>Register</h2><span class="note mono">Fees USD · early / late<br>2025 edition</span></div>
+<div class="tickets">
+<article class="ticket tilt"><div class="mono">Admit one — Student</div><div class="price"><sup>$</sup>100</div><h3>Student</h3><p>Full conference access, sessions, programme kit.</p><div class="split"><span>Early<b> $100</b></span><span>Late<b> $150</b></span></div><div class="barcode" aria-hidden="true"></div><a class="ticket-cta" href="icephss-register-preview.html?cat=student">Register as Student ↗</a></article>
+<article class="ticket hot tilt"><div class="mono">Admit one — Academic</div><div class="price"><sup>$</sup>200</div><h3>Academics / Researchers</h3><p>Present papers, panels, workshops.</p><div class="split"><span>Early<b> $200</b></span><span>Late<b> $250</b></span></div><div class="barcode" aria-hidden="true"></div><a class="ticket-cta" href="icephss-register-preview.html?cat=academic">Register as Academic ↗</a></article>
+<article class="ticket tilt"><div class="mono">Admit one — Industry</div><div class="price"><sup>$</sup>300</div><h3>Industry Professional</h3><p>Full access plus networking sessions.</p><div class="split"><span>Early<b> $300</b></span><span>Late<b> $350</b></span></div><div class="barcode" aria-hidden="true"></div><a class="ticket-cta" href="icephss-register-preview.html?cat=industry">Register as Industry ↗</a></article>
+</div></section>
+<section class="sec venue" id="venue" data-sec="venue"><div class="reveal"><span class="sticker">Venue</span>
+<h3 style="margin-top:16px">KARE<br>Campus</h3>
+<p>Kalasalingam Academy of Research and Education. Hall and room details to be confirmed by the organising team — not invented here.</p>
+<p class="mono" style="margin-top:16px">Contact — info@icephss.com</p>
+<figure class="img-slot venue-photo" role="img" aria-label="Placeholder for campus photograph, recommended 1200 by 800 pixels">
+<svg class="art-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="800" fill="#FF4D00"/><circle cx="920" cy="180" r="130" fill="#F2F2ED"/><path d="M60 800V420l300-190 300 190v380M520 800V360l320-170 300 170v440" fill="none" stroke="#0A0A0A" stroke-width="24"/><path d="M210 800V560h170v240M760 800V540h190v260" fill="none" stroke="#F2F2ED" stroke-width="18"/><path d="M0 800h1200" stroke="#0A0A0A" stroke-width="30"/></svg>
+<span class="slot-plus" aria-hidden="true">+</span>
+<figcaption class="slot-label">Drop campus photo here · <b>1200 × 800</b></figcaption></figure></div>
+<div class="map" id="map"><span class="pin">ICEPHSS'25 ↗</span><span class="mono" style="position:absolute;left:16px;bottom:14px;z-index:2">Map panel — venue TBC</span></div></section>
+<section class="sec gallery" id="gallery" data-sec="gallery"><div class="sec-head reveal"><span class="no">07</span><h2>Gallery</h2><span class="note mono">Drop real photos<br>into the slots</span></div>
+<div class="gallery-grid">
+<figure class="img-slot reveal" role="img" aria-label="Placeholder for keynote hall photograph, 1600 by 1000"><svg class="art-bg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="#1B2CC1"/><circle cx="620" cy="130" r="90" fill="#FF4D00"/><path d="M0 500V300a160 160 0 0 1 320 0v200M300 500V250a180 180 0 0 1 360 0v250" fill="none" stroke="#F2F2ED" stroke-width="20"/></svg><span class="slot-plus">+</span><figcaption class="slot-label">Keynote hall · <b>1600 × 1000</b></figcaption></figure>
+<figure class="img-slot reveal" role="img" aria-label="Placeholder for panel discussion photograph, 1000 by 1250"><svg class="art-bg" viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="625" fill="#FF4D00"/><circle cx="140" cy="210" r="70" fill="#F2F2ED"/><circle cx="350" cy="210" r="70" fill="#0A0A0A"/><path d="M40 625V470h420v155" fill="none" stroke="#F2F2ED" stroke-width="22"/></svg><span class="slot-plus">+</span><figcaption class="slot-label">Panel · <b>1000 × 1250</b></figcaption></figure>
+<figure class="img-slot reveal" role="img" aria-label="Placeholder for poster session photograph, 1000 by 1250"><svg class="art-bg" viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="625" fill="#F2F2ED"/><rect x="70" y="90" width="150" height="210" fill="#1B2CC1"/><rect x="270" y="90" width="150" height="210" fill="#FF4D00"/><rect x="170" y="350" width="160" height="200" fill="#0A0A0A"/></svg><span class="slot-plus">+</span><figcaption class="slot-label">Posters · <b>1000 × 1250</b></figcaption></figure>
+<figure class="img-slot reveal" role="img" aria-label="Placeholder for campus wide photograph, 1800 by 900"><svg class="art-bg" viewBox="0 0 900 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="900" height="450" fill="#F2F2ED"/><circle cx="730" cy="110" r="75" fill="#FF4D00"/><path d="M0 450V260l220-130 220 130v190M400 450V220l250-140 250 140v230" fill="none" stroke="#1B2CC1" stroke-width="22"/></svg><span class="slot-plus">+</span><figcaption class="slot-label">Campus wide · <b>1800 × 900</b></figcaption></figure>
+<figure class="img-slot reveal" role="img" aria-label="Placeholder for audience photograph, 1200 by 900"><svg class="art-bg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="450" fill="#1B2CC1"/><g fill="#F2F2ED"><circle cx="110" cy="300" r="42"/><circle cx="250" cy="330" r="48"/><circle cx="400" cy="300" r="42"/><circle cx="520" cy="340" r="46"/></g><circle cx="325" cy="150" r="70" fill="#FF4D00"/></svg><span class="slot-plus">+</span><figcaption class="slot-label">Audience · <b>1200 × 900</b></figcaption></figure>
+</div></section>
+<section class="sec downloads" id="downloads" data-sec="downloads"><div class="sec-head reveal"><span class="no">08</span><h2>Downloads</h2><span class="note mono">Real files<br>from the repo</span></div>
+<a class="file-row" href="https://github.com/coffeeinit/icephss/blob/main/finalflyer.pdf"><span class="ext">PDF</span><span><h3>Conference flyer</h3><span class="meta">finalflyer.pdf</span></span><span class="meta">670 KB</span><span class="dl">Get ↓</span></a>
+<a class="file-row" href="https://github.com/coffeeinit/icephss/blob/main/icephss25-kare-slase.pdf"><span class="ext">PDF</span><span><h3>Conference brochure</h3><span class="meta">icephss25-kare-slase.pdf</span></span><span class="meta">867 KB</span><span class="dl">Get ↓</span></a>
+<div class="committee">
+<div><b>04</b><span class="mono">Organising committees — English · Visual Communication · Catering &amp; Hotel Mgmt · Education</span></div>
+<div><b>18</b><span class="mono">Advisory committee members</span></div>
+<div><b>05</b><span class="mono">Keynote speakers on the line-up</span></div>
+</div></section>
+<section class="sec"><div class="sec-head reveal"><span class="no">09</span><h2>Questions</h2></div>
+<details><summary>Who is this for?</summary><p>Researchers, faculty, students and practitioners across humanities and social sciences — literature, education, media, history, gender, digital humanities and more.</p></details>
+<details><summary>Can I present a paper?</summary><p>Yes — papers are invited across the 9 thrust areas. See the Call for Papers and author guidelines on the main site for format and deadlines.</p></details>
+<details><summary>Is registration still open?</summary><p>This preview shows the archived 2025 edition. Registration for a future edition will be announced by the organising team.</p></details></section>
+
+<section class="signup" id="signup" data-sec="signup" aria-labelledby="signup-title">
+<div class="signup-grid">
+<div class="reveal">
+<span class="signup-kicker">Next edition · Get counted in</span>
+<h2 id="signup-title">Put your <span>name</span> <em>down.</em></h2>
+<p class="signup-copy">Tell us who you are and what you want to argue about. When the next ICEPHSS edition opens, you hear first — call for papers, deadlines, registration.</p>
+<ul class="signup-points">
+<li><b>01</b><span>Call for papers, first</span></li>
+<li><b>02</b><span>Deadline alerts, no spam</span></li>
+<li><b>03</b><span>Your track, your people</span></li>
+</ul>
+</div>
+<form class="interest-form reveal" id="interestForm" novalidate>
+<div class="form-grid">
+<div class="field"><label for="interestName">Full name <i>*</i></label><input id="interestName" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+<div class="field"><label for="interestEmail">Email <i>*</i></label><input class="plain-email" id="interestEmail" name="email" type="email" autocomplete="email" placeholder="you@institution.edu" required></div>
+<div class="field full"><label for="interestAffiliation">Affiliation / institution <i>*</i></label><input id="interestAffiliation" name="affiliation" type="text" autocomplete="organization" placeholder="University / college / organisation" required></div>
+<div class="field"><label for="interestRole">I am a <i>*</i></label><select id="interestRole" name="role" required><option value="">Select role</option><option>Faculty</option><option>Researcher</option><option>Student</option><option>Industry / practitioner</option><option>Other</option></select></div>
+<div class="field"><label for="interestTrack">Interest track <i>*</i></label><select id="interestTrack" name="track" required><option value="">Select a track</option><option>Digital Humanities</option><option>Globalization</option><option>Education</option><option>Socioeconomic</option><option>Critical Theories</option><option>Literature</option><option>History</option><option>Film and Media</option><option>Food Culture</option><option>Not sure yet</option></select></div>
+</div>
+<label class="consent" for="interestConsent"><input id="interestConsent" name="consent" type="checkbox" required><span>Email me about the next ICEPHSS edition, call for papers and registration. I can opt out any time. <strong>*</strong></span></label>
+<button class="signup-submit" type="submit">Count me in ↗</button>
+<p class="form-note">Preview form — nothing is stored here yet. In the Next.js build this posts to an API route and saves to the database / sends email.</p>
+<div class="form-error" id="interestError" role="alert"></div>
+<div class="form-success" id="interestSuccess" role="status" aria-live="polite"></div>
+</form>
+</div>
+</section>
+<section class="contact"><p class="mono" style="margin-bottom:14px">Write to the organisers — one address, big type</p><a class="bigmail" href="mailto:info@icephss.com">info@<span>icephss</span>.com ↗</a></section>
+<section class="cta"><h2 class="reveal">Argue<br><span>It Out</span> ↗</h2>
+<div class="row"><p class="mono">ICEPHSS'25 · KARE · 20—22 Feb 2025 · archived edition</p><a class="reg magnetic" href="icephss-register-preview.html">Register now ↗</a></div></section>
+</main>
+<footer><div class="giant">ICEPHSS<span>'25</span></div>
+
+<div class="footer-signup">
+<div><h3>Missed it?<br><span>Don't again.</span></h3><p>One email when the next edition opens. Name, email, done.</p></div>
+<form class="compact-form" id="footerForm" novalidate>
+<label class="mono" for="footerName" style="position:absolute;left:-9999px">Your name</label>
+<input id="footerName" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+<label class="mono" for="footerEmail" style="position:absolute;left:-9999px">Email address</label>
+<input class="plain-email" id="footerEmail" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+<button type="submit">Sign up ↗</button>
+<div class="compact-status" id="footerStatus" role="status" aria-live="polite"></div>
+</form>
+</div>
+<div class="foot-row"><span class="mono">Evolving Perspectives — Theory · Practice · Transformation</span><span class="mono">KARE · 20—22 Feb 2025</span><a class="mono" href="mailto:info@icephss.com">info@icephss.com ↗</a></div><div class="foot-row"><a class="mono" href="icephss-dashboard-preview.html">Author login / Dashboard ↗</a><a class="mono" href="icephss-email-invitation.html">Email invitation ↗</a></div></footer>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Kinetic headline */
+(function(){const lines=[['EVOLVING',''],['PERSPECT','outline'],['IVES','blue fillword']];let i=0;
+$('#headline').innerHTML=lines.map(([w,c])=>`<span class="line">${[...w].map(ch=>`<span class="ch ${c}" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join('');})();
+/* Live IST clock + elapsed since edition */
+function clock(){const now=new Date();$('#clock').innerHTML='IST <b>'+now.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour12:false})+'</b>';
+const days=Math.floor((now-new Date('2025-02-22T23:59:59+05:30'))/864e5);
+const sd=$('#sinceDays');if(sd)sd.textContent=days>0?days.toLocaleString('en-IN'):'0';}
+clock();setInterval(clock,1000);
+/* Rotating thrust word */
+const words=["Literature","Digital Humanities","Globalization","Education","Critical Theories","History","Film & Media","Food Culture","Socioeconomic"];
+let wi=0;if(!RM)setInterval(()=>{const el=$('#rotWord');el.classList.add('swap');setTimeout(()=>{wi=(wi+1)%words.length;el.textContent=words[wi];el.classList.remove('swap')},300)},2200);
+/* Generative contour field reacting to mouse */
+(function(){const cv=$('#field'),ctx=cv.getContext('2d'),hero=$('#hero');let W,H,mx=.72,my=.3,t=0;
+function size(){const r=hero.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height}size();addEventListener('resize',size);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+function draw(){ctx.clearRect(0,0,W,H);const cx=mx*W,cy=my*H;
+for(let k=0;k<26;k++){ctx.beginPath();const base=30+k*34;
+for(let a=0;a<=Math.PI*2+.1;a+=.08){const wob=Math.sin(a*3+t*.7+k)*16+Math.cos(a*5-t*.4)*9;
+const r=base+wob,x=cx+Math.cos(a)*r*1.55,y=cy+Math.sin(a)*r*.62;a===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+ctx.strokeStyle=k%7===0?'rgba(255,77,0,.55)':'rgba(27,44,193,.28)';ctx.lineWidth=k%7===0?2:1.2;ctx.stroke()}
+const g=ctx.createRadialGradient(cx,cy,0,cx,cy,90);g.addColorStop(0,'rgba(255,77,0,.35)');g.addColorStop(1,'rgba(255,77,0,0)');ctx.fillStyle=g;ctx.fillRect(cx-90,cy-90,180,180);
+t+=.012;if(!RM)requestAnimationFrame(draw)}
+draw();})();
+/* Ticker with scroll-reactive speed */
+const seq=words.map(w=>`<span>${w} <i>✳</i></span>`).join('');$('#tick').innerHTML=seq+seq+seq+seq;
+let tickX=0,tickV=1.1,lastY=scrollY;
+(function tick(){tickV+= (1.1-tickV)*.04;tickX-=tickV;const w=$('#tick').scrollWidth/4;if(-tickX>=w)tickX+=w;
+$('#tick').style.transform=`translateX(${tickX}px)`;if(!RM)requestAnimationFrame(tick)})();
+addEventListener('scroll',()=>{const d=Math.abs(scrollY-lastY);lastY=scrollY;tickV=Math.min(14,1.1+d*.35);
+const h=document.documentElement;$('#progress').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
+$$('[data-para]').forEach(el=>el.style.translate=`0 ${scrollY*parseFloat(el.dataset.para)*.35}px`);},{passive:true});
+/* Reveal + counters + manifesto word-light */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;const step=()=>{n++;el.textContent=n;if(n<end)setTimeout(step,RM?0:55)};step()});
+io.unobserve(e.target)}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+(function(){const m=$('#manifesto');m.innerHTML=m.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const ws=$$('#manifesto .w');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){ws.forEach((w,i)=>setTimeout(()=>w.classList.add('lit'),RM?0:i*70));o.disconnect()}},{threshold:.4}).observe(m);})();
+/* Section rail active state */
+const railIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.rail a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.dataset.sec))}),{rootMargin:'-40% 0px -55% 0px'});
+$$('[data-sec]').forEach(s=>railIO.observe(s));
+/* Tracks with distinct SVG motifs */
+const motifs=[
+'<circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 22h12M74 22h12" stroke="#FF4D00" stroke-width="4"/>',
+'<circle cx="60" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="60" cy="22" rx="9" ry="19" fill="none" stroke="#FF4D00" stroke-width="3"/><path d="M41 22h38" stroke="currentColor" stroke-width="3"/>',
+'<path d="M8 38L60 6l52 32" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 38v-14M60 38V18M96 38V24" stroke="#FF4D00" stroke-width="5"/>',
+'<path d="M6 38h108M6 38V10M30 38V22M54 38V6M78 38V18M102 38V28" stroke="currentColor" stroke-width="4" fill="none"/><circle cx="54" cy="6" r="5" fill="#FF4D00"/>',
+'<path d="M10 6l50 32L110 6M10 22l50 20 50-20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="38" r="5" fill="#FF4D00"/>',
+'<path d="M14 6h42v32H14zM64 6h42v32H64z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 16h26M22 25h26M72 16h26" stroke="#FF4D00" stroke-width="3"/>',
+'<path d="M14 38a46 30 0 0 1 92 0" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 38a28 18 0 0 1 56 0" fill="none" stroke="#FF4D00" stroke-width="3"/><path d="M6 38h108" stroke="currentColor" stroke-width="3"/>',
+'<rect x="10" y="6" width="100" height="32" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 6v32M92 6v32M10 16h18M92 16h18M10 28h18M92 28h18" stroke="#FF4D00" stroke-width="3"/>',
+'<circle cx="60" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="24" r="8" fill="#FF4D00"/><path d="M96 4v18M90 4v10M102 4v10" stroke="currentColor" stroke-width="3"/>'];
+const tracks=[
+["Digital Humanities",["Digital Humanities and Technology Integration","Artificial Intelligence and Society","E-learning and Virtual Reality in Education","Digital Storytelling and Media"]],
+["Globalization",["Social and Cultural Transformations","Migration and Diaspora Studies","Media and Communication in a Changing World","Ecological Preservation and Sustainability"]],
+["Education",["Innovative Pedagogical Practices","Role of Humanities in STEM Education","Blended and Online Learning","Equity, Diversity, and Inclusion in Education"]],
+["Socioeconomic",["Politics and Governance in the 21st Century","Economic Inequality and Social Justice","Human Rights and Social Policy","Social Entrepreneurship and Sustainable Development"]],
+["Critical Theories",["Postmodern and Postcolonial Studies","Feminist and Gender Studies","Cultural Studies","Philosophical Thought and Ethics"]],
+["Literature",["Contemporary Literary Criticism","Multilingualism and Language Policy","Translation and Interpretation Studies","Linguistic Innovation and Communication"]],
+["History",["Reinterpreting Historical Narratives","Heritage Conservation and Cultural Memory","Collective Memory and Identity Formation"]],
+["Film and Media",["Film, Media and Cultural Representation","Digital Media and Society"]],
+["Food Culture",["Food, Culture and Identity","Culinary Heritage and Society"]]];
+$('#trackList').innerHTML=tracks.map((t,i)=>`<div class="track"><button class="track-head" aria-expanded="false"><span class="idx">/${String(i+1).padStart(2,'0')}</span><h3>${t[0]}</h3><svg class="motif" viewBox="0 0 120 44" aria-hidden="true">${motifs[i]}</svg><span class="plus">+</span></button><div class="track-body"><ul>${t[1].map((x,j)=>`<li><span>${x}</span><span class="mono">${String(i+1).padStart(2,'0')}.${j+1}</span></li>`).join('')}</ul></div></div>`).join('');
+$$('.track').forEach(tr=>{const head=tr.querySelector('.track-head'),body=tr.querySelector('.track-body');
+head.addEventListener('click',()=>{const open=tr.classList.toggle('open');head.setAttribute('aria-expanded',open);body.style.maxHeight=open?body.scrollHeight+'px':'0'})});
+/* Speakers horizontal line-up with generated art */
+const speakers=[
+["Ali Sorayyaei Azar","Senior Lecturer, Language and Literacy Education — University of Malaya, Malaysia","A"],
+["Chahra Beloufa","Faculty of Language Studies — Arab Open University, Saudi Arabia","C"],
+["T. Marx","Professor, Department of English — Pondicherry University","M"],
+["Jasmine Jose","Assistant Professor, Department of English — Nirmala College, Muvattupuzha, Kerala","J"],
+["J. John Sekar","Former Associate Professor & Head, English — The American College, Madurai","S"]];
+function art(i){const cols=['#1B2CC1','#FF4D00','#F2F2ED'];
+if(i%5===0)return `<svg width="100%" height="100%" viewBox="0 0 520 150" preserveAspectRatio="none">${Array.from({length:9},(_,k)=>`<circle cx="${70+k*48}" cy="75" r="${18+k*4}" fill="none" stroke="${cols[k%3]}" stroke-width="3"/>`).join('')}</svg>`;
+if(i%5===1)return `<svg width="100%" height="100%" viewBox="0 0 520 150" preserveAspectRatio="none">${Array.from({length:16},(_,k)=>`<rect x="${k*34}" y="${20+((k*37)%80)}" width="18" height="${130-((k*37)%80)}" fill="${cols[k%3]}"/>`).join('')}</svg>`;
+if(i%5===2)return `<svg width="100%" height="100%" viewBox="0 0 520 150" preserveAspectRatio="none"><path d="M0 130 L130 20 L260 105 L390 10 L520 120" fill="none" stroke="#FF4D00" stroke-width="7"/><path d="M0 80 H520" stroke="#1B2CC1" stroke-width="4" stroke-dasharray="14 10"/></svg>`;
+if(i%5===3)return `<svg width="100%" height="100%" viewBox="0 0 520 150" preserveAspectRatio="none">${Array.from({length:40},(_,k)=>`<circle cx="${20+(k%10)*52}" cy="${25+Math.floor(k/10)*36}" r="${5+(k%4)*3}" fill="${cols[k%3]}"/>`).join('')}</svg>`;
+return `<svg width="100%" height="100%" viewBox="0 0 520 150" preserveAspectRatio="none">${Array.from({length:7},(_,k)=>`<path d="M${k*80} 150 A60 60 0 0 1 ${k*80+120} 150" fill="none" stroke="${cols[k%3]}" stroke-width="5"/>`).join('')}</svg>`}
+$('#speakerScroll').innerHTML=speakers.map((s,i)=>`<article class="speaker"><span class="idx">K/${i+1} — KEYNOTE</span><div class="art">${art(i)}<span class="slot-label">Speaker photo · <b>800 × 1000</b></span></div><h3>${s[0]}</h3><p>${s[1]}</p><span class="ghost" aria-hidden="true">${s[2]}</span></article>`).join('');
+(function(){const el=$('#speakerScroll');let down=false,sx=0,sl=0;
+el.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=el.scrollLeft;el.classList.add('dragging');el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(down)el.scrollLeft=sl-(e.clientX-sx)});
+['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{down=false;el.classList.remove('dragging')}));})();
+/* Programme: tabs + filter + search + expand */
+const days=[
+[["09:00","Registration & Welcome Coffee","Check-in","Arrive, collect your programme kit, find your people."],
+["10:00","Opening Ceremony & Keynote Address 1","Keynote","The conference opens with the first keynote on evolving perspectives."],
+["11:00","Parallel Session 1 — Paper Presentations","Papers","Paper presentations across the 9 thrust areas, in parallel rooms."],
+["13:30","Parallel Session 2 — Paper Presentations","Papers","Afternoon parallel papers and discussion."],
+["15:30","Panel — Future of Humanities in the Digital Age","Panel","Panel discussion on digital humanities, AI and society."]],
+[["09:00","Keynote Address 2","Keynote","Second keynote address."],
+["10:00","Parallel Session 3 — Paper Presentations","Papers","Morning parallel papers."],
+["12:00","Parallel Session 4 — Paper Presentations","Papers","Midday parallel papers."],
+["14:30","Workshop — Research Methodologies in Social Sciences","Workshop","Hands-on workshop on research methodologies."],
+["16:00","Poster Session & Networking","Posters","Posters, conversations, connections."]],
+[["09:00","Keynote & Plenary Sessions","Keynote","Final keynote and plenary sessions."],
+["11:00","Parallel Sessions — Paper Presentations","Papers","Closing parallel paper sessions."],
+["15:00","Valedictory & Closing Ceremony","Closing","Valedictory, reflections and close."]]];
+let curDay=0;
+function renderBoards(){const d=days[curDay];$('#boards').innerHTML=`<div class="board on">${d.map(s=>`<div class="slot${/Keynote|Panel/.test(s[1])?' key':''}" data-tag="${s[2]}" data-text="${(s[1]+' '+s[3]).toLowerCase()}"><button class="slot-head" aria-expanded="false"><time>${s[0]}</time><h4>${s[1]}</h4><span class="tag">${s[2]}</span><span class="chev">+</span></button><div class="slot-body"><p>${s[3]}</p></div></div>`).join('')}</div>`;
+$$('.slot').forEach(sl=>{const head=sl.querySelector('.slot-head'),body=sl.querySelector('.slot-body');
+head.addEventListener('click',()=>{const open=sl.classList.toggle('open');head.setAttribute('aria-expanded',open);body.style.maxHeight=open?body.scrollHeight+'px':'0'})});
+filterSlots();}
+function filterSlots(){const tag=$('#tagFilter').value,q=$('#search').value.trim().toLowerCase();let vis=0;
+$$('.board.on .slot').forEach(sl=>{const ok=(!tag||sl.dataset.tag===tag)&&(!q||sl.dataset.text.includes(q));sl.classList.toggle('hide',!ok);if(ok)vis++});
+$('#empty').style.display=vis?'none':'block';}
+renderBoards();
+$$('.days button').forEach(b=>b.addEventListener('click',()=>{curDay=+b.dataset.d;$$('.days button').forEach(x=>x.classList.toggle('on',x===b));renderBoards();const L=['Day 01 — Thu 20 Feb','Day 02 — Fri 21 Feb','Day 03 — Sat 22 Feb'];$('#boardDayLabel').textContent='Showing '+L[curDay]}));
+$('#tagFilter').addEventListener('change',filterSlots);$('#search').addEventListener('input',filterSlots);
+/* Ticket tilt + magnetic buttons + cursor */
+if(matchMedia('(pointer:fine)').matches&&!RM){
+$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(0)`;el.style.boxShadow=`${-x*24}px ${18+y*18}px 0 rgba(10,10,10,.9)`});
+el.addEventListener('pointerleave',()=>{el.style.transform='';el.style.boxShadow=''})});
+$$('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+el.style.translate=`${(e.clientX-r.left-r.width/2)*.22}px ${(e.clientY-r.top-r.height/2)*.32}px`});
+el.addEventListener('pointerleave',()=>el.style.translate='')});
+const cur=$('#cursor');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+(function loop(){cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+$$('a,button,summary,.track-head,.slot-head').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+}
+/* Venue pulse rings */
+if(!RM){const map=$('#map');for(let i=0;i<3;i++){const r=document.createElement('span');r.className='ring';r.style.left='calc(54% + 40px)';r.style.top='calc(36% + 10px)';r.style.transform='translate(-50%,-50%)';r.style.animationDelay=(i*1.05)+'s';map.appendChild(r)}}
+
+/* Signup / interest forms — preview only, stores nothing.
+   Next.js phase: POST to an API route, save to DB, send confirmation email. */
+(function(){
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+function mark(el,bad){el.setAttribute('aria-invalid',bad?'true':'false');return !bad}
+const form=$('#interestForm');
+if(form){form.addEventListener('submit',e=>{e.preventDefault();
+const name=$('#interestName'),email=$('#interestEmail'),aff=$('#interestAffiliation'),role=$('#interestRole'),track=$('#interestTrack'),consent=$('#interestConsent');
+const checks=[mark(name,!name.value.trim()),mark(email,!emailOk(email.value)),mark(aff,!aff.value.trim()),mark(role,!role.value),mark(track,!track.value)];
+const err=$('#interestError'),ok=$('#interestSuccess');
+if(checks.includes(false)||!consent.checked){err.textContent=!consent.checked&&!checks.includes(false)?'Please tick the consent box so we can email you.':'Please complete the highlighted fields with a valid email.';err.classList.add('show');ok.classList.remove('show');
+const first=[name,email,aff,role,track].find(el=>el.getAttribute('aria-invalid')==='true');if(first)first.focus();else consent.focus();return}
+err.classList.remove('show');
+const subject=encodeURIComponent('ICEPHSS next edition — interest signup');
+const body=encodeURIComponent(`Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nAffiliation: ${aff.value.trim()}\nRole: ${role.value}\nInterest track: ${track.value}\nConsent: Yes, email me about the next edition.`);
+ok.innerHTML=`<strong>You're on the list, ${name.value.trim().split(' ')[0]}.</strong><p>Preview only — nothing was stored. Send it for real with the button below, or wait for the Next.js build where this saves automatically.</p><a href="mailto:info@icephss.com?subject=${subject}&body=${body}">Send to organisers ↗</a>`;
+ok.classList.add('show');ok.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});});}
+const ff=$('#footerForm');
+if(ff){ff.addEventListener('submit',e=>{e.preventDefault();
+const name=$('#footerName'),email=$('#footerEmail'),status=$('#footerStatus');
+const badName=!name.value.trim(),badEmail=!emailOk(email.value);
+mark(name,badName);mark(email,badEmail);
+status.className='compact-status show'+((badName||badEmail)?' error':'');
+if(badName||badEmail){status.textContent='Add your name and a valid email.';(badName?name:email).focus();return}
+const subject=encodeURIComponent('ICEPHSS next edition — signup');
+const body=encodeURIComponent(`Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nConsent: Email me when the next edition opens.`);
+status.innerHTML=`Done, ${name.value.trim().split(' ')[0]} — preview only, nothing stored. <a style="text-decoration:underline" href="mailto:info@icephss.com?subject=${subject}&body=${body}">Send to organisers ↗</a>`;});}
+})();
+</script></body></html>
